@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - Medical ERP System</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .signup-container {
+            display: flex;
+            min-height: 100vh;
+            background-color: var(--white);
+        }
+        
+        .signup-left {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+            background: linear-gradient(135deg, var(--primary-500) 0%, var(--primary-400) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .signup-left-content {
+            text-align: center;
+            z-index: 1;
+        }
+        
+        .signup-logo {
+            width: 197px;
+            height: 60px;
+            margin-bottom: 37px;
+        }
+        
+        .signup-right {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+        }
+        
+        .signup-form-container {
+            width: 100%;
+            max-width: 385px;
+        }
+        
+        .signup-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .signup-title {
+            font-size: 30px;
+            font-weight: 600;
+            line-height: 38px;
+            color: var(--gray-900);
+            margin-bottom: 4px;
+            letter-spacing: -0.6px;
+        }
+        
+        .signup-subtitle {
+            font-size: 16px;
+            line-height: 24px;
+            color: var(--gray-500);
+            letter-spacing: -0.32px;
+        }
+        
+        .signup-form {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+        
+        .form-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
+            margin-top: 24px;
+        }
+        
+        .btn-submit {
+            width: 100%;
+            height: 44px;
+            background-color: #1d3557;
+            color: var(--white);
+            font-size: 18px;
+            font-weight: 500;
+            letter-spacing: -0.36px;
+        }
+        
+        .divider-container {
+            width: 100%;
+            max-width: 360px;
+            margin: 0 auto;
+        }
+        
+        .signup-footer {
+            text-align: center;
+            font-size: 14px;
+            color: var(--gray-900);
+        }
+        
+        .signup-footer a {
+            color: var(--primary-500);
+            font-weight: 600;
+            text-decoration: none;
+        }
+        
+        .signup-footer a:hover {
+            text-decoration: underline;
+        }
+        
+        @media (max-width: 768px) {
+            .signup-container {
+                flex-direction: column;
+            }
+            
+            .signup-left {
+                min-height: 300px;
+                padding: 20px;
+            }
+            
+            .signup-right {
+                padding: 20px;
+            }
+            
+            .signup-form-container {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="signup-container">
+        <div class="signup-left">
+            <div class="signup-left-content">
+                <img src="https://www.figma.com/api/mcp/asset/1eaadaca-d840-4629-ab2d-ace1e5eae106" alt="Logo" class="signup-logo">
+            </div>
+        </div>
+        
+        <div class="signup-right">
+            <div class="signup-form-container">
+                <div class="signup-header">
+                    <h1 class="signup-title">Create Account</h1>
+                    <p class="signup-subtitle">Create an account to handle patient intake and records</p>
+                </div>
+                
+                <form class="signup-form" action="admin-dashboard.html" method="GET">
+                    <div class="input-group">
+                        <label class="input-label" for="name">Name*</label>
+                        <input type="text" id="name" name="name" class="input-field" placeholder="Enter your name" required>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label class="input-label" for="email">Email*</label>
+                        <input type="email" id="email" name="email" class="input-field" placeholder="Enter your e-mail" required>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label class="input-label" for="password">Password*</label>
+                        <div style="position: relative;">
+                            <input type="password" id="password" name="password" class="input-field" placeholder="Enter your password" required>
+                            <img src="https://www.figma.com/api/mcp/asset/6e5d14d0-382c-47c0-9501-1146bdc61ca5" alt="Help" style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); width: 16px; height: 16px; cursor: pointer;">
+                        </div>
+                        <p style="font-size: 14px; line-height: 20px; color: var(--gray-600); margin-top: 4px;">Must be at least 8 characters.</p>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-submit">Get Started</button>
+                        
+                        <div class="divider-container">
+                            <div class="divider">
+                                <span class="divider-text">OR</span>
+                            </div>
+                        </div>
+                        
+                        <div class="signup-footer">
+                            <p>Already have an account? <a href="login.html">Log in</a></p>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+

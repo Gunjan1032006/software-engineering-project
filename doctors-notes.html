@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctors Notes - Medical ERP System</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+        }
+        
+        .navbar {
+            background-color: var(--nav-dark);
+            height: 84px;
+            width: 100%;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+        }
+        
+        .navbar-brand {
+            background-color: var(--nav-card);
+            border: 1px solid var(--primary-400);
+            padding: 4px 10px 4px 32px;
+            border-radius: 6px;
+            color: var(--white);
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .navbar-brand:hover {
+            opacity: 0.9;
+        }
+        
+        .navbar-brand h3 {
+            font-size: 14px;
+            font-weight: 600;
+            margin: 0;
+            line-height: 20px;
+        }
+        
+        .navbar-brand p {
+            font-size: 12px;
+            font-weight: 400;
+            margin: 0;
+            opacity: 0.9;
+        }
+        
+        .navbar-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .notification-icon {
+            position: relative;
+            width: 24px;
+            height: 24px;
+            cursor: pointer;
+        }
+        
+        .notification-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background-color: #FF0000;
+            color: var(--white);
+            border-radius: 50%;
+            width: 15px;
+            height: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 8px;
+            font-weight: 700;
+        }
+        
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .user-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+        }
+        
+        .user-info {
+            color: var(--white);
+        }
+        
+        .user-info h4 {
+            font-size: 14px;
+            font-weight: 600;
+            margin: 0;
+            line-height: 20px;
+        }
+        
+        .user-info p {
+            font-size: 12px;
+            font-weight: 400;
+            margin: 0;
+            opacity: 0.9;
+        }
+        
+        .sidebar {
+            background-color: var(--white);
+            width: 237px;
+            min-height: calc(100vh - 84px);
+            position: fixed;
+            left: 15px;
+            top: 104px;
+            padding: 10px;
+            box-shadow: var(--shadow-md);
+            border-radius: 10px;
+        }
+        
+        .sidebar-logo {
+            text-align: center;
+            padding: 20px 0;
+            border-bottom: 1px solid var(--gray-200);
+            margin-bottom: 20px;
+        }
+        
+        .sidebar-logo img {
+            width: 197px;
+            height: 60px;
+        }
+        
+        .sidebar-menu {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .sidebar-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 8px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            margin-bottom: 4px;
+            font-size: 16px;
+            line-height: 24px;
+        }
+        
+        .sidebar-item:hover {
+            background-color: var(--primary-25);
+        }
+        
+        .sidebar-item.active {
+            background-color: var(--primary-50);
+            color: var(--nav-dark);
+            font-weight: 600;
+        }
+        
+        .main-content {
+            margin-left: 272px;
+            margin-top: 104px;
+            padding: 20px 20px 20px 86px;
+        }
+        
+        .page-title {
+            font-size: 18px;
+            font-weight: 500;
+            line-height: 28px;
+            color: var(--primary-500);
+            margin-bottom: 20px;
+        }
+        
+        .form-section {
+            background-color: var(--white);
+            border: 1px solid var(--gray-300);
+            border-radius: 10px;
+            padding: 24px;
+            margin-bottom: 20px;
+        }
+        
+        .section-title {
+            font-size: 18px;
+            font-weight: 500;
+            line-height: 28px;
+            color: var(--primary-500);
+            margin-bottom: 32px;
+        }
+        
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 19px;
+            margin-bottom: 20px;
+        }
+        
+        .form-group-full {
+            margin-bottom: 20px;
+        }
+        
+        .input-with-icon {
+            position: relative;
+        }
+        
+        .input-icon {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 20px;
+            height: 20px;
+        }
+        
+        .input-field-with-icon {
+            padding-left: 44px;
+        }
+        
+        .select-field {
+            position: relative;
+        }
+        
+        .select-field select {
+            appearance: none;
+            padding-right: 40px;
+        }
+        
+        .select-arrow {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 16px;
+            height: 16px;
+            pointer-events: none;
+        }
+        
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 20px;
+        }
+        
+        @media (max-width: 1200px) {
+            .main-content {
+                margin-left: 235px;
+                padding-left: 20px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                height: auto;
+                padding: 10px;
+            }
+            
+            .sidebar {
+                width: 100%;
+                position: relative;
+                left: 0;
+                top: 84px;
+                min-height: auto;
+                margin: 20px;
+            }
+            
+            .main-content {
+                margin-left: 0;
+                margin-top: 20px;
+                padding: 15px;
+            }
+            
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <a href="admin-dashboard.html" class="navbar-brand">
+            <h3>HealthBridge Clinic</h3>
+            <p>Nairobi, Kenya</p>
+        </a>
+        <div class="navbar-right">
+            <div class="notification-icon">
+                <img src="https://www.figma.com/api/mcp/asset/17fc5227-fb72-4455-9216-758440f59afb" alt="Notifications">
+                <span class="notification-badge">10</span>
+            </div>
+            <div class="user-profile">
+                <img src="https://www.figma.com/api/mcp/asset/89d594a6-7ef3-458c-8a21-478e185a114d" alt="User" class="user-avatar">
+                <div class="user-info">
+                    <h4>John Doe</h4>
+                    <p>Jogndoe@gmail.com</p>
+                </div>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-logo">
+            <img src="https://www.figma.com/api/mcp/asset/60fdecc3-7a3e-4b8b-90ad-d3ce7f65a29b" alt="Logo">
+        </div>
+        <ul class="sidebar-menu">
+            <li class="sidebar-item">
+                <a href="patient-profile.html" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit; width: 100%;">
+                    <img src="https://www.figma.com/api/mcp/asset/63b0ef3d-d7d7-4761-b702-89a0edc1c85a" alt="Overview" class="sidebar-item-icon">
+                    <span>Patient Overview</span>
+                </a>
+            </li>
+            <li class="sidebar-item active">
+                <a href="doctors-notes.html" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit; width: 100%;">
+                    <img src="https://www.figma.com/api/mcp/asset/cd2a18fa-6883-471f-9f06-9df9eee57418" alt="Notes" class="sidebar-item-icon">
+                    <span>Doctor's Notes</span>
+                </a>
+            </li>
+            <li class="sidebar-item">
+                <a href="#" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit; width: 100%;">
+                    <img src="https://www.figma.com/api/mcp/asset/52f870c3-3b8e-41e5-b45e-b41d9cdf24b3" alt="Triage" class="sidebar-item-icon">
+                    <span>Triage</span>
+                </a>
+            </li>
+            <li class="sidebar-item">
+                <a href="settings.html" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit; width: 100%;">
+                    <img src="https://www.figma.com/api/mcp/asset/0083a051-4cfd-4c06-a48e-c0d6745784f8" alt="Settings" class="sidebar-item-icon">
+                    <span>Settings</span>
+                </a>
+            </li>
+            <li class="sidebar-item">
+                <a href="login.html" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit; width: 100%;">
+                    <img src="https://www.figma.com/api/mcp/asset/8784a6ca-d4e4-4742-a231-7742cef7d84b" alt="Logout" class="sidebar-item-icon">
+                    <span>Log Out</span>
+                </a>
+            </li>
+        </ul>
+    </aside>
+    
+    <!-- Main Content -->
+    <main class="main-content">
+        <h1 class="page-title">Doctor's Notes</h1>
+        
+        <!-- Patient Information Section -->
+        <div class="form-section">
+            <h2 class="section-title">Patient Information</h2>
+            <div class="form-grid">
+                <div class="input-group">
+                    <label class="input-label" for="patient-name">Patient Name</label>
+                    <input type="text" id="patient-name" class="input-field" placeholder="Patient Name">
+                </div>
+                <div class="input-group">
+                    <label class="input-label" for="age">Age</label>
+                    <input type="text" id="age" class="input-field" placeholder="Age">
+                </div>
+                <div class="input-group">
+                    <label class="input-label" for="gender">Gender</label>
+                    <input type="text" id="gender" class="input-field" placeholder="Gender">
+                </div>
+                <div class="input-group">
+                    <label class="input-label" for="patient-id">Patient ID</label>
+                    <input type="text" id="patient-id" class="input-field" placeholder="Patient ID">
+                </div>
+            </div>
+        </div>
+        
+        <!-- Consultation Details Section -->
+        <div class="form-section">
+            <h2 class="section-title">Consultation Details</h2>
+            <div class="form-group-full">
+                <div class="input-group">
+                    <label class="input-label" for="date">Date</label>
+                    <div class="input-with-icon">
+                        <img src="https://www.figma.com/api/mcp/asset/f8db3a84-d193-41d0-8e27-de7cb97df24d" alt="Calendar" class="input-icon">
+                        <input type="text" id="date" class="input-field input-field-with-icon" value="16-12-2025">
+                    </div>
+                </div>
+            </div>
+            <div class="form-group-full">
+                <div class="input-group">
+                    <label class="input-label" for="doctor-name">Doctors Name</label>
+                    <input type="text" id="doctor-name" class="input-field" placeholder="Doctors Name">
+                </div>
+            </div>
+            <div class="form-group-full">
+                <div class="input-group">
+                    <label class="input-label" for="reason">Reasons For consultation</label>
+                    <div class="select-field">
+                        <input type="text" id="reason" class="input-field" placeholder="Reasons For consultation">
+                        <img src="https://www.figma.com/api/mcp/asset/dcf0ed3a-acdc-429e-af8b-d9da7b722263" alt="Dropdown" class="select-arrow">
+                    </div>
+                </div>
+            </div>
+            <div class="form-group-full">
+                <div class="input-group">
+                    <label class="input-label" for="symptoms">Symptoms & Observations</label>
+                    <textarea id="symptoms" class="input-field textarea-field">Patient appears stable with no acute distress. Mild symptoms observed; advised monitoring at home. Vital signs within normal range.</textarea>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Diagnosis & Treatment Section -->
+        <div class="form-section">
+            <h2 class="section-title">Diagnosis & Treatment</h2>
+            <div class="form-group-full">
+                <div class="input-group">
+                    <label class="input-label" for="diagnosis">Provision Diagnosis</label>
+                    <textarea id="diagnosis" class="input-field textarea-field">Patient appears stable with no acute distress. Mild symptoms observed; advised monitoring at home. Vital signs within normal range.</textarea>
+                </div>
+            </div>
+            <div class="form-group-full">
+                <div class="input-group">
+                    <label class="input-label" for="medication">Prescribed Medication</label>
+                    <input type="text" id="medication" class="input-field" placeholder="Prescribed Medication">
+                </div>
+            </div>
+            <div class="form-group-full">
+                <div class="input-group">
+                    <label class="input-label" for="lifestyle">Lifestyle & Treatment Recommendation</label>
+                    <input type="text" id="lifestyle" class="input-field" placeholder="Lifestyle & Treatment Recommendation">
+                </div>
+            </div>
+        </div>
+        
+        <!-- Lab & Imaging Requests Section -->
+        <div class="form-section">
+            <h2 class="section-title">Lab & Imaging Requests</h2>
+            <div class="form-group-full">
+                <div class="input-group">
+                    <label class="input-label" for="lab-requests">Select Tests or Imaging requests</label>
+                    <input type="text" id="lab-requests" class="input-field" placeholder="Select Tests or Imaging requests">
+                </div>
+            </div>
+        </div>
+        
+        <!-- Form Actions -->
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary" onclick="window.location.href='patient-profile.html'; return false;">Save Notes</button>
+        </div>
+    </main>
+</body>
+</html>
+

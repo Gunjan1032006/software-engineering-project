@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log In - Medical ERP System</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .login-container {
+            display: flex;
+            min-height: 100vh;
+            background-color: var(--white);
+        }
+        
+        .login-left {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+            background: linear-gradient(135deg, var(--primary-500) 0%, var(--primary-400) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .login-left-content {
+            text-align: center;
+            z-index: 1;
+        }
+        
+        .login-logo {
+            width: 197px;
+            height: 60px;
+            margin-bottom: 37px;
+        }
+        
+        .login-right {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+        }
+        
+        .login-form-container {
+            width: 100%;
+            max-width: 385px;
+        }
+        
+        .login-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .login-title {
+            font-size: 30px;
+            font-weight: 600;
+            line-height: 38px;
+            color: var(--gray-900);
+            margin-bottom: 4px;
+            letter-spacing: -0.6px;
+        }
+        
+        .login-subtitle {
+            font-size: 16px;
+            line-height: 24px;
+            color: var(--gray-500);
+        }
+        
+        .login-form {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+        
+        .form-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
+            margin-top: 24px;
+        }
+        
+        .btn-submit {
+            width: 100%;
+            height: 44px;
+            background-color: #1d3557;
+            color: var(--white);
+            font-size: 18px;
+            font-weight: 500;
+            letter-spacing: -0.36px;
+        }
+        
+        .divider-container {
+            width: 100%;
+            max-width: 360px;
+            margin: 0 auto;
+        }
+        
+        .login-footer {
+            text-align: center;
+            font-size: 14px;
+            color: var(--gray-900);
+        }
+        
+        .login-footer a {
+            color: var(--primary-500);
+            font-weight: 600;
+            text-decoration: none;
+        }
+        
+        .login-footer a:hover {
+            text-decoration: underline;
+        }
+        
+        @media (max-width: 768px) {
+            .login-container {
+                flex-direction: column;
+            }
+            
+            .login-left {
+                min-height: 300px;
+                padding: 20px;
+            }
+            
+            .login-right {
+                padding: 20px;
+            }
+            
+            .login-form-container {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-left">
+            <div class="login-left-content">
+                <img src="https://www.figma.com/api/mcp/asset/6e665457-96a1-45a6-be78-57fa868aa937" alt="Logo" class="login-logo">
+            </div>
+        </div>
+        
+        <div class="login-right">
+            <div class="login-form-container">
+                <div class="login-header">
+                    <h1 class="login-title">Sign to your account</h1>
+                    <p class="login-subtitle">Welcome back! Please enter your details.</p>
+                </div>
+                
+                <form class="login-form" action="admin-dashboard.html" method="GET">
+                    <div class="input-group">
+                        <label class="input-label" for="email">Email*</label>
+                        <input type="email" id="email" name="email" class="input-field" placeholder="Enter your e-mail" required>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label class="input-label" for="password">Password*</label>
+                        <div style="position: relative;">
+                            <input type="password" id="password" name="password" class="input-field" placeholder="Enter your password" required>
+                            <img src="https://www.figma.com/api/mcp/asset/9088775b-b4d8-4653-a9d9-e49be446f9be" alt="Help" style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); width: 16px; height: 16px; cursor: pointer;">
+                        </div>
+                        <p style="font-size: 14px; line-height: 20px; color: var(--gray-600); margin-top: 4px;">Must be at least 8 characters.</p>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-submit">Log in</button>
+                        
+                        <div class="divider-container">
+                            <div class="divider">
+                                <span class="divider-text">OR</span>
+                            </div>
+                        </div>
+                        
+                        <div class="login-footer">
+                            <p>Don't have an account? <a href="signup.html">Sign Up</a></p>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+

@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctors Patient List - Medical ERP System</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+        }
+        
+        .navbar {
+            background-color: var(--nav-dark);
+            height: 84px;
+            width: 100%;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+        }
+        
+        .navbar-brand {
+            background-color: var(--nav-card);
+            border: 1px solid var(--primary-400);
+            padding: 4px 10px 4px 32px;
+            border-radius: 6px;
+            color: var(--white);
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .navbar-brand:hover {
+            opacity: 0.9;
+        }
+        
+        .navbar-brand h3 {
+            font-size: 14px;
+            font-weight: 600;
+            margin: 0;
+            line-height: 20px;
+        }
+        
+        .navbar-brand p {
+            font-size: 12px;
+            font-weight: 400;
+            margin: 0;
+            opacity: 0.9;
+        }
+        
+        .navbar-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .notification-icon {
+            position: relative;
+            width: 24px;
+            height: 24px;
+            cursor: pointer;
+        }
+        
+        .notification-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background-color: #FF0000;
+            color: var(--white);
+            border-radius: 50%;
+            width: 15px;
+            height: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 8px;
+            font-weight: 700;
+        }
+        
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .user-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+        }
+        
+        .user-info {
+            color: var(--white);
+        }
+        
+        .user-info h4 {
+            font-size: 14px;
+            font-weight: 600;
+            margin: 0;
+            line-height: 20px;
+        }
+        
+        .user-info p {
+            font-size: 12px;
+            font-weight: 400;
+            margin: 0;
+            opacity: 0.9;
+        }
+        
+        .sidebar {
+            background-color: var(--white);
+            width: 237px;
+            min-height: calc(100vh - 84px);
+            position: fixed;
+            left: 15px;
+            top: 104px;
+            padding: 10px;
+            box-shadow: var(--shadow-md);
+            border-radius: 10px;
+        }
+        
+        .sidebar-logo {
+            text-align: center;
+            padding: 20px 0;
+            border-bottom: 1px solid var(--gray-200);
+            margin-bottom: 20px;
+        }
+        
+        .sidebar-logo img {
+            width: 197px;
+            height: 60px;
+        }
+        
+        .sidebar-menu {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .sidebar-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 8px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            margin-bottom: 4px;
+            font-size: 16px;
+            line-height: 24px;
+        }
+        
+        .sidebar-item:hover {
+            background-color: var(--primary-25);
+        }
+        
+        .sidebar-item.active {
+            background-color: var(--primary-50);
+            color: var(--nav-dark);
+            font-weight: 600;
+        }
+        
+        .main-content {
+            margin-left: 272px;
+            margin-top: 104px;
+            padding: 20px 20px 20px 72px;
+        }
+        
+        .page-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+        
+        .page-title {
+            font-size: 18px;
+            font-weight: 500;
+            line-height: 18px;
+            color: var(--gray-900);
+        }
+        
+        .patient-count-badge {
+            background-color: rgba(1, 29, 74, 0.1);
+            padding: 4px 10px;
+            border-radius: 25px;
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--nav-dark);
+        }
+        
+        .table-container {
+            background-color: var(--white);
+            border-radius: 10px;
+            box-shadow: var(--shadow-sm);
+            overflow-x: auto;
+        }
+        
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 800px;
+        }
+        
+        .table th {
+            background-color: var(--primary-50);
+            padding: 10px;
+            text-align: left;
+            font-weight: 500;
+            font-size: 12px;
+            line-height: 18px;
+            color: var(--gray-600);
+            border-bottom: 1px solid var(--gray-300);
+        }
+        
+        .table th:first-child {
+            border-top-left-radius: 10px;
+        }
+        
+        .table td {
+            padding: 10px;
+            border-bottom: 1px solid var(--gray-300);
+            font-size: 12px;
+            line-height: 18px;
+            color: var(--gray-600);
+        }
+        
+        .table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .pagination {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 12px;
+            margin-top: 20px;
+        }
+        
+        .pagination-info {
+            font-size: 13px;
+            color: var(--gray-700);
+        }
+        
+        .pagination-controls {
+            display: flex;
+            gap: 8px;
+        }
+        
+        .pagination-btn {
+            width: 24px;
+            height: 24px;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                height: auto;
+                padding: 10px;
+            }
+            
+            .sidebar {
+                width: 100%;
+                position: relative;
+                left: 0;
+                top: 84px;
+                min-height: auto;
+                margin: 20px;
+            }
+            
+            .main-content {
+                margin-left: 0;
+                margin-top: 20px;
+                padding: 20px;
+            }
+            
+            .table-container {
+                overflow-x: scroll;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <a href="admin-dashboard.html" class="navbar-brand">
+            <h3>Graphene Trace</h3>
+            <p>Nairobi, Kenya</p>
+        </a>
+        <div class="navbar-right">
+            <div class="notification-icon">
+                <img src="https://www.figma.com/api/mcp/asset/cd65107a-e358-4097-b059-2779a0f17014" alt="Notifications">
+                <span class="notification-badge">10</span>
+            </div>
+            <div class="user-profile">
+                <img src="https://www.figma.com/api/mcp/asset/00bf1dd8-3960-4036-b4a9-13077ec6ef1e" alt="User" class="user-avatar">
+                <div class="user-info">
+                    <h4>John Doe</h4>
+                    <p>Jogndoe@gmail.com</p>
+                </div>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-logo">
+            <img src="https://www.figma.com/api/mcp/asset/33513c61-b4e4-4776-b114-0dcb201994e1" alt="Logo">
+        </div>
+        <ul class="sidebar-menu">
+            <li class="sidebar-item">
+                <a href="admin-dashboard.html" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit; width: 100%;">
+                    <img src="https://www.figma.com/api/mcp/asset/b55f41ba-88cc-4639-a5cc-7c6fb36a8555" alt="Dashboard" class="sidebar-item-icon">
+                    <span>Dashboard</span>
+                </a>
+            </li>
+            <li class="sidebar-item active">
+                <a href="doctors-patient-list.html" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit; width: 100%;">
+                    <img src="https://www.figma.com/api/mcp/asset/5e33b68f-c8ff-474f-82ee-181fd474f21f" alt="Patients" class="sidebar-item-icon">
+                    <span>Patient List</span>
+                </a>
+            </li>
+            <li class="sidebar-item">
+                <a href="settings.html" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit; width: 100%;">
+                    <img src="https://www.figma.com/api/mcp/asset/dc608da4-dd97-4d12-ae57-3366e6ad77a4" alt="Settings" class="sidebar-item-icon">
+                    <span>Settings</span>
+                </a>
+            </li>
+            <li class="sidebar-item">
+                <a href="login.html" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit; width: 100%;">
+                    <img src="https://www.figma.com/api/mcp/asset/234518ed-4d9e-4ca9-a493-884e2c8b6e6e" alt="Logout" class="sidebar-item-icon">
+                    <span>Log Out</span>
+                </a>
+            </li>
+        </ul>
+    </aside>
+    
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="page-header">
+            <h1 class="page-title">Patient list</h1>
+            <span class="patient-count-badge">300 patients</span>
+        </div>
+        
+        <div class="table-container">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Patient Name</th>
+                        <th>Patient ID</th>
+                        <th>Date</th>
+                        <th>Sex</th>
+                        <th>Status</th>
+                        <th>Assigned Doctor</th>
+                        <th>Service Type</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><a href="patient-profile.html" style="color: var(--gray-600); text-decoration: none;">Alice Mwangi</a></td>
+                        <td>P-1023</td>
+                        <td>Feb 03/24</td>
+                        <td>Male</td>
+                        <td><span class="badge badge-success">Active</span></td>
+                        <td>Dr. Kamau</td>
+                        <td>Ulcer Diagnosis</td>
+                        <td><a href="patient-profile.html"><img src="https://www.figma.com/api/mcp/asset/5c0522f3-661b-44eb-ac97-22929536150a" alt="Edit" style="width: 18px; height: 18px; cursor: pointer;"></a></td>
+                    </tr>
+                    <tr>
+                        <td><a href="patient-profile.html" style="color: var(--gray-600); text-decoration: none;">James Otieno</a></td>
+                        <td>P-1023</td>
+                        <td>Feb 03/24</td>
+                        <td>Female</td>
+                        <td><span class="badge badge-success">Active</span></td>
+                        <td>Dr. Patel</td>
+                        <td>Wound Assessment</td>
+                        <td><a href="patient-profile.html"><img src="https://www.figma.com/api/mcp/asset/5c0522f3-661b-44eb-ac97-22929536150a" alt="Edit" style="width: 18px; height: 18px; cursor: pointer;"></a></td>
+                    </tr>
+                    <tr>
+                        <td><a href="patient-profile.html" style="color: var(--gray-600); text-decoration: none;">Alice Mwangi</a></td>
+                        <td>P-1023</td>
+                        <td>Feb 03/24</td>
+                        <td>Male</td>
+                        <td><span class="badge badge-success">Active</span></td>
+                        <td>Dr. Kamau</td>
+                        <td>Dressing Change – Hydrocolloid</td>
+                        <td><a href="patient-profile.html"><img src="https://www.figma.com/api/mcp/asset/5c0522f3-661b-44eb-ac97-22929536150a" alt="Edit" style="width: 18px; height: 18px; cursor: pointer;"></a></td>
+                    </tr>
+                    <tr>
+                        <td><a href="patient-profile.html" style="color: var(--gray-600); text-decoration: none;">Alice Mwangi</a></td>
+                        <td>P-1023</td>
+                        <td>Feb 03/24</td>
+                        <td>Female</td>
+                        <td><span class="badge badge-success">Active</span></td>
+                        <td>Dr. Kamau</td>
+                        <td>Debridement – Mechanical</td>
+                        <td><a href="patient-profile.html"><img src="https://www.figma.com/api/mcp/asset/5c0522f3-661b-44eb-ac97-22929536150a" alt="Edit" style="width: 18px; height: 18px; cursor: pointer;"></a></td>
+                    </tr>
+                    <tr>
+                        <td><a href="patient-profile.html" style="color: var(--gray-600); text-decoration: none;">Alice Mwangi</a></td>
+                        <td>P-1023</td>
+                        <td>Feb 03/24</td>
+                        <td>Female</td>
+                        <td><span class="badge badge-success">Active</span></td>
+                        <td>Dr. Patel</td>
+                        <td>Medication – Antibiotics</td>
+                        <td><a href="patient-profile.html"><img src="https://www.figma.com/api/mcp/asset/5c0522f3-661b-44eb-ac97-22929536150a" alt="Edit" style="width: 18px; height: 18px; cursor: pointer;"></a></td>
+                    </tr>
+                    <tr>
+                        <td><a href="patient-profile.html" style="color: var(--gray-600); text-decoration: none;">Alice Mwangi</a></td>
+                        <td>P-1023</td>
+                        <td>Feb 03/24</td>
+                        <td>Female</td>
+                        <td><span class="badge badge-success">Active</span></td>
+                        <td>Dr. Patel</td>
+                        <td>Dressing Change – Foam</td>
+                        <td><a href="patient-profile.html"><img src="https://www.figma.com/api/mcp/asset/5c0522f3-661b-44eb-ac97-22929536150a" alt="Edit" style="width: 18px; height: 18px; cursor: pointer;"></a></td>
+                    </tr>
+                    <tr>
+                        <td><a href="patient-profile.html" style="color: var(--gray-600); text-decoration: none;">Kevin Njuguna</a></td>
+                        <td>P-1023</td>
+                        <td>Feb 03/24</td>
+                        <td>Female</td>
+                        <td><span class="badge badge-default">Completed</span></td>
+                        <td>Dr. Patel</td>
+                        <td>Wound Culture Test</td>
+                        <td><a href="patient-profile.html"><img src="https://www.figma.com/api/mcp/asset/5c0522f3-661b-44eb-ac97-22929536150a" alt="Edit" style="width: 18px; height: 18px; cursor: pointer;"></a></td>
+                    </tr>
+                    <tr>
+                        <td><a href="patient-profile.html" style="color: var(--gray-600); text-decoration: none;">Alice Mwangi</a></td>
+                        <td>P-1023</td>
+                        <td>Feb 03/24</td>
+                        <td>Female</td>
+                        <td><span class="badge badge-default">Completed</span></td>
+                        <td>Dr. Shah</td>
+                        <td>Medication – Pain Management</td>
+                        <td><a href="patient-profile.html"><img src="https://www.figma.com/api/mcp/asset/5c0522f3-661b-44eb-ac97-22929536150a" alt="Edit" style="width: 18px; height: 18px; cursor: pointer;"></a></td>
+                    </tr>
+                    <tr>
+                        <td><a href="patient-profile.html" style="color: var(--gray-600); text-decoration: none;">Beatrice Njoroge</a></td>
+                        <td>P-1023</td>
+                        <td>Feb 03/24</td>
+                        <td>Female</td>
+                        <td><span class="badge badge-default">Completed</span></td>
+                        <td>Dr. Kamau</td>
+                        <td>Follow-up Review</td>
+                        <td><a href="patient-profile.html"><img src="https://www.figma.com/api/mcp/asset/5c0522f3-661b-44eb-ac97-22929536150a" alt="Edit" style="width: 18px; height: 18px; cursor: pointer;"></a></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="pagination">
+            <span class="pagination-info">1 of 2</span>
+            <div class="pagination-controls">
+                <button class="pagination-btn">
+                    <img src="https://www.figma.com/api/mcp/asset/371f2f4d-d634-4b4d-aabd-a226999ec2f4" alt="Previous" style="width: 24px; height: 24px;">
+                </button>
+                <button class="pagination-btn">
+                    <img src="https://www.figma.com/api/mcp/asset/a5ac2698-351b-4e83-8aa3-199434e96dd0" alt="Next" style="width: 24px; height: 24px;">
+                </button>
+            </div>
+        </div>
+    </main>
+</body>
+</html>
+
